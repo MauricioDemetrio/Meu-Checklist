@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="task-list-container">
+            <h1>Lista de Tarefas</h1>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="pending">Pendentes</button>
+                <button class="filter-btn" data-filter="completed">Concluído</button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+                </ul>
+
+            <button id="add-task-btn" class="add-task-btn">+</button>
+        </div>
+
+        <div id="task-detail-container" class="task-detail-container hidden">
+            <h2>Selecione uma tarefa para ver os detalhes</h2>
+        </div>
+    </div>
+
+    <div id="task-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <form id="task-form">
+                <h2 id="modal-title">Nova Tarefa</h2>
+                <input type="hidden" id="task-id">
+                <input type="text" id="task-name" placeholder="Nome da tarefa" required>
+                <textarea id="task-description" placeholder="Descrição da tarefa"></textarea>
+                
+                <select id="task-priority" required>
+                    <option value="low">Prioridade Baixa</option>
+                    <option value="medium" selected>Prioridade Média</option>
+                    <option value="high">Prioridade Alta</option>
+                </select>
+
+                <div class="form-row">
+                    <input type="number" id="task-people-count" placeholder="Quantas pessoas">
+                    <input type="text" id="task-people-names" placeholder="Com quem vai fazer">
+                </div>
+
+                <div class="daily-task-container">
+                    <input type="checkbox" id="task-is-daily">
+                    <label for="task-is-daily">Tarefa Diária (reseta todo dia)</label>
+                </div>
+                
+                <button type="submit" class="save-btn">Salvar</button>
+                <button type="button" id="cancel-btn" class="cancel-btn">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
