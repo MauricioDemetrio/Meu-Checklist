@@ -108,6 +108,7 @@ h1, h2 {
     flex-shrink: 0;
 }
 
+.task-item:not(.completed) .task-priority-dot.high {animation: blink-animation 1.5s infinite;}
 .task-priority-dot.high { background-color: #dc3545; }
 .task-priority-dot.medium { background-color: #ffc107; }
 .task-priority-dot.low { background-color: #007bff; }
@@ -220,4 +221,10 @@ h1, h2 {
 #task-is-daily {
     width: auto; /* Remove o estilo padrão de largura total */
     margin-bottom: 0;
+
+}
+@keyframes blink-animation {
+  0% { opacity: 1; }   
+  50% { opacity: 0.2; } 
+  100% { opacity: 1; } 
 }
