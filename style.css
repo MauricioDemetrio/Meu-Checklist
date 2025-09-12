@@ -239,28 +239,3 @@ h1, h2 {
   50% { opacity: 0.2; }
   100% { opacity: 1; }
 }
-
-/* DESIGN RESPONSIVO */
-@media (max-width: 768px) {
-    .app-container {
-        flex-direction: column;
-        height: auto;
-        min-height: 100vh;
-        width: 100%;
-        border-radius: 0;
-    }
-
-    h1 {
-        font-size: 1.8rem;
-    }
-
-    .filter-btn {
-        padding: 8px 12px;
-        font-size: 0.9rem;
-    }
-    
-    .task-list-container {
-        flex-grow: 1;
-        height: auto;
-    }
-}
