@@ -108,8 +108,12 @@ h1, h2 {
     flex-shrink: 0;
 }
 
-.task-item:not(.completed) .task-priority-dot.high {animation: blink-animation 1.5s infinite;}
-.task-priority-dot.high {background-color: #dc3545;}
+.task-priority-dot.high { 
+    background-color: #dc3545;
+}
+.task-item:not(.completed) .task-priority-dot.high {
+    animation: blink-animation 1.5s infinite;
+}
 .task-priority-dot.medium { background-color: #ffc107; }
 .task-priority-dot.low { background-color: #007bff; }
 
@@ -143,6 +147,7 @@ h1, h2 {
 /* Modal */
 .modal-overlay {
     position: fixed;
+    z-index: 200;
     top: 0;
     left: 0;
     width: 100%;
@@ -207,10 +212,6 @@ h1, h2 {
     margin-top: 10px;
 }
 
-/* Classe utilitária para esconder elementos */
-.hidden {
-    display: none !important;
-}
 .daily-task-container {
     display: flex;
     align-items: center;
@@ -219,37 +220,22 @@ h1, h2 {
 }
 
 #task-is-daily {
-    width: auto; /* Remove o estilo padrão de largura total */
+    width: auto;
     margin-bottom: 0;
 }
-/* Estilo para o botão de mudar background */
-.background-changer {
-    position: absolute; /* Desprende o elemento do fluxo normal */
-    bottom: 20px;       /* Distância de 20px da parte de baixo */
-    right: 20px;        /* Distância de 20px da direita */
-    z-index: 100;       /* Garante que ele fique por cima de outros elementos */
+
+/* Classe utilitária para esconder elementos */
+.hidden {
+    display: none !important;
 }
 
-.modal-overlay {
-    position: fixed;
-    z-index: 200; /* Prioridade de empilhamento alta */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
- 
 @keyframes blink-animation {
-  0% { opacity: 1; }   
-  50% { opacity: 0.2; } 
-  100% { opacity: 1; } 
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
 }
 
+/* DESIGN RESPONSIVO */
 @media (max-width: 768px) {
     .app-container {
         flex-direction: column;
@@ -260,14 +246,14 @@ h1, h2 {
     }
 
     h1 {
-        font-size: 1.8rem; 
+        font-size: 1.8rem;
     }
 
     .filter-btn {
         padding: 8px 12px;
         font-size: 0.9rem;
     }
-
+    
     .task-list-container {
         flex-grow: 1;
         height: auto;
