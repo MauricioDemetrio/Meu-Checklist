@@ -1,3 +1,4 @@
+// Registra o Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
@@ -11,7 +12,7 @@ if ('serviceWorker' in navigator) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Seleciona os elementos do HTML
+    // 1. SELEÇÃO DE ELEMENTOS (Tudo junto aqui)
     const taskList = document.getElementById('task-list');
     const addTaskBtn = document.getElementById('add-task-btn');
     const taskModal = document.getElementById('task-modal');
@@ -22,70 +23,83 @@ document.addEventListener('DOMContentLoaded', () => {
     const taskNameInput = document.getElementById('task-name');
     const taskDescriptionInput = document.getElementById('task-description');
     const taskPriorityInput = document.getElementById('task-priority');
-    const taskIsDailyInput = document.getElementById('task-is-daily'); // NOVO: Seleciona o checkbox
+    const taskIsDailyInput = document.getElementById('task-is-daily');
     const filtersContainer = document.querySelector('.filters');
+    const backgroundImageInput = document.getElementById('background-image-input');
+    const changeBackgroundBtn = document.getElementById('change-background-btn');
 
-    // Tenta carregar as tarefas do localStorage
+    // 2. VARIÁVEIS PRINCIPAIS
     let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
     let currentFilter = 'all';
 
-    // --- CORAÇÃO DA NOVA LÓGICA: RESET DE TAREFAS DIÁRIAS ---
-    const resetDailyTasks = () => {
-        const today = new Date().toLocaleDateString('pt-BR'); // Pega a data de hoje, ex: "09/09/2025"
-        const lastVisit = localStorage.getItem('lastVisitDate');
+    // 3. FUNÇÕES PRINCIPAIS (Todas as funções do app moram aqui)
 
-        // Se a data de hoje for diferente da última visita, reseta as tarefas
+    const resetDailyTasks = () => {
+        const today = new Date().toLocaleDateString('pt-BR');
+        const lastVisit = localStorage.getItem('lastVisitDate');
         if (today !== lastVisit) {
             tasks.forEach(task => {
-                // Se a tarefa for diária e estiver concluída, marca como pendente
                 if (task.isDaily && task.completed) {
                     task.completed = false;
                 }
             });
-            
-            // Atualiza a data da última visita para hoje e salva as tarefas
             localStorage.setItem('lastVisitDate', today);
             saveTasks();
         }
     };
 
-    // Função para salvar as tarefas no localStorage
     const saveTasks = () => {
         localStorage.setItem('tasks', JSON.stringify(tasks));
     };
+    
+    // FUNÇÕES DO BACKGROUND CORRIGIDAS E MOVIDAS PARA CÁ
+    const applySavedBackground = () => {
+        const savedImage = localStorage.getItem('backgroundImage');
+        if (savedImage) {
+            document.body.style.backgroundImage = `url('${savedImage}')`;
+        } else {
+            document.body.style.backgroundImage = 'none';
+        }
+    };
 
-    // Função principal que desenha as tarefas na tela
+    const handleImageSelection = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imageDataUrl = e.target.result;
+                localStorage.setItem('backgroundImage', imageDataUrl);
+                applySavedBackground();
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
     const renderTasks = () => {
+        // ... (A função renderTasks continua exatamente a mesma, sem alterações)
         taskList.innerHTML = '';
-
-        // Filtra as tarefas de acordo com o filtro ativo
         let filteredTasks;
         if (currentFilter === 'completed') {
             filteredTasks = tasks.filter(task => task.completed);
         } else {
             filteredTasks = tasks.filter(task => !task.completed);
         }
-
-        // Ordena as tarefas filtradas por prioridade
         const priorityOrder = { 'high': 1, 'medium': 2, 'low': 3 };
         filteredTasks.sort((a, b) => {
             const priorityA = priorityOrder[a.priority] || 3;
             const priorityB = priorityOrder[b.priority] || 3;
             return priorityA - priorityB;
         });
-
         if (filteredTasks.length === 0) {
             let message = "Nenhuma tarefa pendente!";
             if (currentFilter === 'completed') message = "Nenhuma tarefa concluída!";
             taskList.innerHTML = `<p style="text-align: center; color: #888;">${message}</p>`;
             return;
         }
-
         filteredTasks.forEach(task => {
             const li = document.createElement('li');
             li.className = `task-item ${task.completed ? 'completed' : ''}`;
             li.dataset.id = task.id;
-
             li.innerHTML = `
                 <div class="task-info">
                     <span class="task-priority-dot ${task.priority || 'medium'}"></span>
@@ -101,12 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Função para mostrar/esconder o modal
     const toggleModal = (show) => {
         taskModal.classList.toggle('hidden', !show);
     };
 
-    // Função para abrir o modal para uma nova tarefa
     const openNewTaskModal = () => {
         modalTitle.textContent = 'Nova Tarefa';
         taskForm.reset();
@@ -115,28 +127,25 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleModal(true);
     };
 
-    // Função para abrir o modal para editar uma tarefa existente
     const openEditTaskModal = (task) => {
         modalTitle.textContent = 'Editar Tarefa';
         taskIdInput.value = task.id;
         taskNameInput.value = task.name;
         taskDescriptionInput.value = task.description;
         taskPriorityInput.value = task.priority || 'medium';
-        taskIsDailyInput.checked = task.isDaily || false; // NOVO: Marca o checkbox se a tarefa for diária
+        taskIsDailyInput.checked = task.isDaily || false;
         toggleModal(true);
     };
     
-    // ---- EVENT LISTENERS ----
+    // 4. EVENT LISTENERS (Todos os "gatilhos" ficam juntos aqui)
 
-    // Submeter o formulário (Salvar)
     taskForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
         const id = taskIdInput.value;
         const name = taskNameInput.value.trim();
         const description = taskDescriptionInput.value.trim();
         const priority = taskPriorityInput.value;
-        const isDaily = taskIsDailyInput.checked; // NOVO: Captura o valor do checkbox
+        const isDaily = taskIsDailyInput.checked;
 
         if (name === '') return;
 
@@ -145,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
             task.name = name;
             task.description = description;
             task.priority = priority;
-            task.isDaily = isDaily; // NOVO: Atualiza se é diária
+            task.isDaily = isDaily;
         } else {
             const newTask = {
                 id: Date.now(),
@@ -153,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 description: description,
                 completed: false,
                 priority: priority,
-                isDaily: isDaily // NOVO: Salva se é diária
+                isDaily: isDaily
             };
             tasks.push(newTask);
         }
@@ -163,19 +172,14 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleModal(false);
     });
 
-    // ... (Os outros listeners de clique continuam exatamente iguais)
-    
-    // Clicar no botão "+"
     addTaskBtn.addEventListener('click', openNewTaskModal);
-    // Clicar em "Cancelar"
     cancelBtn.addEventListener('click', () => toggleModal(false));
-    // Clicar fora do modal
     taskModal.addEventListener('click', (e) => {
         if (e.target === taskModal) {
             toggleModal(false);
         }
     });
-    // Ações dentro da lista
+
     taskList.addEventListener('click', (e) => {
         const target = e.target;
         const parentLi = target.closest('.task-item');
@@ -197,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
             openEditTaskModal(task);
         }
     });
-    // Listener dos filtros
+
     filtersContainer.addEventListener('click', (e) => {
         if (e.target.tagName === 'BUTTON') {
             const filter = e.target.dataset.filter;
@@ -208,8 +212,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- PONTO DE PARTIDA DO APP ---
-    resetDailyTasks(); // Executa o reset ANTES de qualquer coisa
-    renderTasks();    // Desenha as tarefas na tela (já com o reset aplicado, se necessário)
+    // LISTENERS DO BACKGROUND CORRIGIDOS E MOVIDOS PARA CÁ
+    changeBackgroundBtn.addEventListener('click', () => {
+        backgroundImageInput.click();
+    });
 
+    backgroundImageInput.addEventListener('change', handleImageSelection);
+
+    // 5. INICIALIZAÇÃO DO APP
+    resetDailyTasks();
+    renderTasks();
+    applySavedBackground();
 });
