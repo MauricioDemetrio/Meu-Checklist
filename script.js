@@ -212,15 +212,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // LISTENERS DO BACKGROUND CORRIGIDOS E MOVIDOS PARA CÁ
-    changeBackgroundBtn.addEventListener('click', () => {
-        backgroundImageInput.click();
+
     });
 
-    backgroundImageInput.addEventListener('change', handleImageSelection);
 
     // 5. INICIALIZAÇÃO DO APP
     resetDailyTasks();
     renderTasks();
-    applySavedBackground();
-});
+;
