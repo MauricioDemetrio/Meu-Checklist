@@ -12,7 +12,7 @@ if ('serviceWorker' in navigator) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. SELEÇÃO DE ELEMENTOS (Tudo junto aqui)
+    // SELEÇÃO DE ELEMENTOS
     const taskList = document.getElementById('task-list');
     const addTaskBtn = document.getElementById('add-task-btn');
     const taskModal = document.getElementById('task-modal');
@@ -25,15 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const taskPriorityInput = document.getElementById('task-priority');
     const taskIsDailyInput = document.getElementById('task-is-daily');
     const filtersContainer = document.querySelector('.filters');
-    const backgroundImageInput = document.getElementById('background-image-input');
-    const changeBackgroundBtn = document.getElementById('change-background-btn');
 
-    // 2. VARIÁVEIS PRINCIPAIS
+    // VARIÁVEIS PRINCIPAIS
     let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
     let currentFilter = 'all';
 
-    // 3. FUNÇÕES PRINCIPAIS (Todas as funções do app moram aqui)
-
+    // FUNÇÕES PRINCIPAIS
     const resetDailyTasks = () => {
         const today = new Date().toLocaleDateString('pt-BR');
         const lastVisit = localStorage.getItem('lastVisitDate');
@@ -51,32 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveTasks = () => {
         localStorage.setItem('tasks', JSON.stringify(tasks));
     };
-    
-    // FUNÇÕES DO BACKGROUND CORRIGIDAS E MOVIDAS PARA CÁ
-    const applySavedBackground = () => {
-        const savedImage = localStorage.getItem('backgroundImage');
-        if (savedImage) {
-            document.body.style.backgroundImage = `url('${savedImage}')`;
-        } else {
-            document.body.style.backgroundImage = 'none';
-        }
-    };
-
-    const handleImageSelection = (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const imageDataUrl = e.target.result;
-                localStorage.setItem('backgroundImage', imageDataUrl);
-                applySavedBackground();
-            };
-            reader.readAsDataURL(file);
-        }
-    };
 
     const renderTasks = () => {
-        // ... (A função renderTasks continua exatamente a mesma, sem alterações)
         taskList.innerHTML = '';
         let filteredTasks;
         if (currentFilter === 'completed') {
@@ -137,8 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleModal(true);
     };
     
-    // 4. EVENT LISTENERS (Todos os "gatilhos" ficam juntos aqui)
-
+    // EVENT LISTENERS
     taskForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const id = taskIdInput.value;
@@ -166,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             tasks.push(newTask);
         }
-
         saveTasks();
         renderTasks();
         toggleModal(false);
@@ -212,11 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-
-    });
-
-
-    // 5. INICIALIZAÇÃO DO APP
+    // INICIALIZAÇÃO DO APP
     resetDailyTasks();
     renderTasks();
-;
+});
