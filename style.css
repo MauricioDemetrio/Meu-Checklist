@@ -224,21 +224,21 @@ h1, h2 {
 }
 /* Estilo para o botão de mudar background */
 .background-changer {
-    position: absolute; /* Desprende o elemento do fluxo normal */
-    bottom: 20px;       /* Distância de 20px da parte de baixo */
-    right: 20px;        /* Distância de 20px da direita */
-    z-index: 100;       /* Garante que ele fique por cima de outros elementos */
+    position: absolute; 
+    bottom: 20px;       
+    right: 20px;        
+    z-index: 100;      
 }
 
 #change-background-btn {
     width: 50px;
     height: 50px;
-    border-radius: 50%; /* Deixa o botão redondo */
+    border-radius: 50%; 
     border: none;
     background-color: #6f42c1;
     color: white;
-    font-size: 24px;   /* Tamanho do ícone/texto */
-    line-height: 50px; /* Alinha o ícone verticalmente */
+    font-size: 24px;   
+    line-height: 50px; 
     text-align: center;
     cursor: pointer;
     box-shadow: 0 2px 10px rgba(0,0,0,0.2);
@@ -253,11 +253,11 @@ h1, h2 {
 /* Estilo para o corpo da página para receber o background */
 body {
     /* Mantenha os estilos existentes */
-    background-size: cover;          /* Garante que a imagem cubra toda a área */
-    background-position: center;     /* Centraliza a imagem */
-    background-repeat: no-repeat;    /* Evita repetição */
-    background-attachment: fixed;    /* Faz com que a imagem fixe no fundo ao rolar */
-    transition: background-image 0.5s ease; /* Anima a troca de imagem */
+    background-size: cover;        
+    background-position: center;     
+    background-repeat: no-repeat;   
+    background-attachment: fixed;    
+    transition: background-image 0.5s ease; 
 }
 
 @keyframes blink-animation {
@@ -305,3 +305,4 @@ body {
     margin-right: 10px;
     font-size: 12px;}
 }
+
