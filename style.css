@@ -1,5 +1,7 @@
+/* Importando uma fonte limpa do Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
+/* Configurações Globais */
 * {
     margin: 0;
     padding: 0;
@@ -217,8 +219,45 @@ h1, h2 {
 }
 
 #task-is-daily {
-    width: auto;
+    width: auto; /* Remove o estilo padrão de largura total */
     margin-bottom: 0;
+}
+/* Estilo para o botão de mudar background */
+.background-changer {
+    position: absolute; /* Desprende o elemento do fluxo normal */
+    bottom: 20px;       /* Distância de 20px da parte de baixo */
+    right: 20px;        /* Distância de 20px da direita */
+    z-index: 100;       /* Garante que ele fique por cima de outros elementos */
+}
+
+#change-background-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Deixa o botão redondo */
+    border: none;
+    background-color: #6f42c1;
+    color: white;
+    font-size: 24px;   /* Tamanho do ícone/texto */
+    line-height: 50px; /* Alinha o ícone verticalmente */
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+#change-background-btn:hover {
+    background-color: #5a359b;
+    transform: scale(1.1); /* Efeito de zoom ao passar o mouse */
+}
+
+/* Estilo para o corpo da página para receber o background */
+body {
+    /* Mantenha os estilos existentes */
+    background-size: cover;          /* Garante que a imagem cubra toda a área */
+    background-position: center;     /* Centraliza a imagem */
+    background-repeat: no-repeat;    /* Evita repetição */
+    background-attachment: fixed;    /* Faz com que a imagem fixe no fundo ao rolar */
+    transition: background-image 0.5s ease; /* Anima a troca de imagem */
 }
 
 @keyframes blink-animation {
@@ -230,12 +269,14 @@ h1, h2 {
 @media (max-width:768px){
     body {
     font-family: 'Roboto', sans-serif;
+    font-size: 12px;   
     background-color: #f0f2f5;
     color: #333;
-    display: flex;
+    display: absolute;
     justify-content: center;
     align-items: center;
     min-height: 100vh;}
+
 
 
     .task-list-container {
@@ -252,10 +293,15 @@ h1, h2 {
     border-radius: 5px;
     color: rgb(255, 255, 255);
     cursor: pointer;
-    margin-left: 5px;
-    font-size: 12px;
-}
+    margin-left: 0px;
+    font-size: 12px;}
 
-
-
+    .filter-btn {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 12px;}
 }
