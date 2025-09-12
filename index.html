@@ -11,7 +11,7 @@
 
     <div class="app-container">
         <div class="task-list-container">
-            <h1>Lista de Tarefas</h1>
+            <h1 id="tittle" class="tittle">Lista de Tarefas</h1>
 
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">Todas</button>
@@ -28,10 +28,15 @@
         <div id="task-detail-container" class="task-detail-container hidden">
             <h2>Selecione uma tarefa para ver os detalhes</h2>
         </div>
+        
+        <div class="background-changer">
+                <input type="file" id="background-image-input" accept="image/*" class="hidden">
+                <button id="change-background-btn">🎨</button>
     </div>
 
     <div id="task-modal" class="modal-overlay hidden">
         <div class="modal-content">
+            
             <form id="task-form">
                 <h2 id="modal-title">Nova Tarefa</h2>
                 <input type="hidden" id="task-id">
@@ -43,9 +48,9 @@
                     <option value="medium" selected>Prioridade Média</option>
                     <option value="high">Prioridade Alta</option>
                 </select>
-
+                
                 <div class="form-row">
-                    <input type="number" id="task-people-count" placeholder="Quantas pessoas">
+                    <input type="date" id="task-people-count" placeholder="Quantas pessoas">
                     <input type="text" id="task-people-names" placeholder="Com quem vai fazer">
                 </div>
 
